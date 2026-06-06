@@ -1,0 +1,25 @@
+# =============================================================================
+# UMMISCO Backend - Docker Compose pour BASE DE DONNEES EXISTANTE
+# =============================================================================
+# Utilise la base PostgreSQL "Sensante" EXISTANTE sur localhost:5432 de l'hôte
+# Mode réseau: host - le conteneur partagera le réseau de l'hôte
+# =============================================================================
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ummisco_backend
+    network_mode: host
+    environment:
+      # JWT - peut être écrasé par .env
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-0834118c65f5f735bf6eafd00fd9f9c7bb767e7007a6bbedb59089f0c0e42f79}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      JWT_ACCESS_TOKEN_EXPIRE_MINUTES: ${JWT_ACCESS_TOKEN_EXPIRE_MINUTES:-60}
+      DEBUG: ${DEBUG:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - .:/app
+    restart: unless-stopped
+    command: sh -c "python -m alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"

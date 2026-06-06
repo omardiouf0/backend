@@ -1,0 +1,120 @@
+# ===========================================
+# UMMISCO Backend - .gitignore
+# ===========================================
+
+# ---------------------------
+# Python
+# ---------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ---------------------------
+# Virtual environments
+# ---------------------------
+.venv/
+venv/
+ENV/
+env/
+python-venv/
+
+# ---------------------------
+# Environment files
+# ---------------------------
+.env
+.env.local
+.env.*.local
+.env.backup
+.env.prod
+.env.dev
+.env.test
+
+# ---------------------------
+# IDE
+# ---------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# ---------------------------
+# Database
+# ---------------------------
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+
+# ---------------------------
+# Logs
+# ---------------------------
+*.log
+logs/
+log/
+
+# ---------------------------
+# OS
+# ---------------------------
+.DS_Store
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.tmp
+*.temp
+
+# ---------------------------
+# Uploads (fichiers téléchargés)
+# ---------------------------
+uploads/
+static/uploads/
+
+# ---------------------------
+# Docker
+# ---------------------------
+docker-compose.override.yml
+docker-compose.local.yml
+
+# ---------------------------
+# Testing
+# ---------------------------
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# ---------------------------
+# Local development
+# ---------------------------
+*.bak
+*.backup
+*.old
+
+# ===========================================
+# Portails thématiques
+# Les données des portails sont gérées dans la base de données
+# via la table 'axe' avec le champ 'thematique'
+# ===========================================
